@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bible",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  // Free-tier Workers Static Assets (no credit card required, up to 25 MiB per audio file, 20,000 files).
+  // run_worker_first keeps every request routed through src/index.ts for lang/file validation and HTTP 206 Range streaming.
+  "assets": {
+    "directory": "./seed",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "vars": {
+    // Comma-separated BCP-47 tags. Add a new language code here and upload/add its files with zero code changes.
+    "SUPPORTED_LANGS": "ta,ml"
+  }
+  // Optional: If you enable R2 later, add r2_buckets binding "AUDIO_BUCKET" here; src/storage.ts uses it automatically when bound.
+}

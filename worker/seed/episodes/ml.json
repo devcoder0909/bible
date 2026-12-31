@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ml-cant-sleep-01",
+    "title": "മാതൃക രാത്രി കഥ 1",
+    "mood": "cant_sleep",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ml/sample-cant-sleep-01.wav",
+    "version": 1
+  },
+  {
+    "id": "ml-worry-01",
+    "title": "മാതൃക മനസ്സമാധാന പ്രാർത്ഥന 1",
+    "mood": "worry",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ml/sample-worry-01.wav",
+    "version": 1
+  },
+  {
+    "id": "ml-exams-01",
+    "title": "മാതൃക പരീക്ഷാ പ്രാർത്ഥന 1",
+    "mood": "exams",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ml/sample-exams-01.wav",
+    "version": 1
+  },
+  {
+    "id": "ml-family-01",
+    "title": "മാതൃക കുടുംബ പ്രാർത്ഥന 1",
+    "mood": "family",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ml/sample-family-01.wav",
+    "version": 1
+  }
+]

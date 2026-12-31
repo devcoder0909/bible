@@ -1,0 +1,6 @@
+# Copy to local.properties (gitignored). Do not store secrets or tokens here.
+# Android Studio fills sdk.dir automatically when opening the project.
+# sdk.dir=C:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+
+# Optional override for the public Worker endpoint (no trailing slash):
+# api.base.url=https://quietlamp-api.your-subdomain.workers.dev

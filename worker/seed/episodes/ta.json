@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ta-cant-sleep-01",
+    "title": "மாதிரி இரவு அமைதி கதை 1",
+    "mood": "cant_sleep",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ta/sample-cant-sleep-01.wav",
+    "version": 1
+  },
+  {
+    "id": "ta-worry-01",
+    "title": "மாதிரி மன அமைதி ஜெபம் 1",
+    "mood": "worry",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ta/sample-worry-01.wav",
+    "version": 1
+  },
+  {
+    "id": "ta-exams-01",
+    "title": "மாதிரி தேர்வு தைரிய ஜெபம் 1",
+    "mood": "exams",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ta/sample-exams-01.wav",
+    "version": 1
+  },
+  {
+    "id": "ta-family-01",
+    "title": "மாதிரி குடும்ப இரவு ஜெபம் 1",
+    "mood": "family",
+    "durationSec": 4,
+    "audioPath": "/v1/audio/ta/sample-family-01.wav",
+    "version": 1
+  }
+]
