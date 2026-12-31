@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adding another language later: append its BCP-47 code and native label here,
+         add the locale to res/xml/locale_config.xml, and add res/values-<lang>/strings.xml. -->
+    <string-array name="supported_language_codes">
+        <item>ta</item>
+        <item>ml</item>
+    </string-array>
+
+    <string-array name="supported_language_labels">
+        <item>தமிழ்</item>
+        <item>മലയാളം</item>
+    </string-array>
+</resources>

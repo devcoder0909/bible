@@ -4,7 +4,18 @@ import { handleRequest, type WorkerEnv } from "../src/index";
 import { validateAudioFile, validateLang } from "../src/validation";
 
 describe("QuietLamp Worker API (Workers Static Assets - No Credit Card Required)", () => {
-  it("returns health status with assets storage and configured languages", async () => {
+  it("returns service info at / and health status at /health", async () => {
+    const rootRes = await SELF.fetch("https://example.com/");
+    expect(rootRes.status).toBe(200);
+    const rootJson = (await rootRes.json()) as {
+      status: string;
+      supportedLangs: string[];
+      endpoints: { episodes: string };
+    };
+    expect(rootJson.status).toBe("ok");
+    expect(rootJson.supportedLangs).toEqual(["ta", "ml"]);
+    expect(rootJson.endpoints.episodes).toBe("/v1/episodes?lang=ta");
+
     const res = await SELF.fetch("https://example.com/health");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuietLamp</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_back">തിരികെ</string>
+    <string name="cd_settings">ക്രമീകരണങ്ങൾ</string>
+    <string name="cd_refresh">പുതുക്കുക</string>
+    <string name="cd_play">പ്ലേ ചെയ്യുക</string>
+    <string name="cd_pause">താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="cd_replay_10">10 സെക്കൻഡ് പിന്നിലേക്ക്</string>
+    <string name="cd_forward_10">10 സെക്കൻഡ് മുന്നിലേക്ക്</string>
+
+    <!-- First Launch Language Screen -->
+    <string name="language_select_title">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
+    <string name="language_select_subtitle">ശാന്തമായ ഉറക്കത്തിനായി രാത്രി കഥകളും പ്രാർത്ഥനകളും</string>
+    <string name="language_select_hint">ക്രമീകരണങ്ങളിൽ എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">രാത്രി വിശ്രമം</string>
+    <string name="home_subtitle">മനസ്സിനനുസരിച്ച് തിരഞ്ഞെടുക്കുക</string>
+    <string name="mood_all">എല്ലാം</string>
+    <string name="mood_cant_sleep">ഉറക്കം വരുന്നില്ല</string>
+    <string name="mood_worry">ആശങ്ക</string>
+    <string name="mood_exams">പരീക്ഷകൾ</string>
+    <string name="mood_family">കുടുംബം</string>
+
+    <string name="state_loading">കഥകൾ ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="state_empty_title">എപ്പിസോഡുകൾ ലഭ്യമല്ല</string>
+    <string name="state_empty_subtitle">മറ്റൊരു വിഭാഗം തിരഞ്ഞെടുക്കുകയോ വീണ്ടും ശ്രമിക്കുകയോ ചെയ്യുക.</string>
+    <string name="state_error_title">ലോഡ് ചെയ്യാനായില്ല</string>
+    <string name="state_error_network">ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="action_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="offline_cached_banner">സേവ് ചെയ്ത പട്ടിക കാണിക്കുന്നു (ഓഫ്‌ലൈൻ)</string>
+    <string name="badge_offline_ready">ഓഫ്‌ലൈനിൽ ലഭ്യം</string>
+    <string name="duration_min_sec">%1$d മിനി %2$d സെ</string>
+    <string name="duration_sec_only">%1$d സെക്കൻഡ്</string>
+    <string name="mini_player_playing">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു</string>
+    <string name="mini_player_paused">നിർത്തിവച്ചിരിക്കുന്നു</string>
+
+    <!-- Player Screen -->
+    <string name="player_title">ഇപ്പോൾ കേൾക്കുന്നത്</string>
+    <string name="sleep_timer_heading">സ്ലീപ് ടൈമർ</string>
+    <string name="sleep_timer_off">ഓഫ്</string>
+    <string name="sleep_timer_minutes">%1$d മിനിറ്റ്</string>
+    <string name="sleep_timer_remaining">%1$s-ൽ നിർത്തും</string>
+    <string name="sleep_timer_finished">സ്ലീപ് ടൈമർ അവസാനിച്ചു</string>
+    <string name="download_action">ഓഫ്‌ലൈനിനായി ഡൗൺലോഡ്</string>
+    <string name="downloading_progress">ഡൗൺലോഡ് %1$d%%</string>
+    <string name="downloaded_ready">ഉപകരണത്തിൽ സേവ് ചെയ്തു</string>
+    <string name="download_failed">ഡൗൺലോഡ് പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="delete_download">ഡൗൺലോഡ് നീക്കം ചെയ്യുക</string>
+    <string name="source_offline_label">ഉപകരണത്തിൽ നിന്ന് പ്ലേ ചെയ്യുന്നു</string>
+    <string name="source_stream_label">ഓൺലൈൻ സ്ട്രീം</string>
+    <string name="player_error_load">ഓഡിയോ പ്ലേ ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിക്കുക.</string>
+    <string name="episode_not_found">എപ്പിസോഡ് ലഭ്യമല്ല</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_language_section">ഭാഷ</string>
+    <string name="settings_current_language">നിലവിലെ ഭാഷ</string>
+    <string name="settings_choose_language">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
+    <string name="settings_reminder_section">രാത്രി ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="settings_reminder_toggle">ദിവസേനയുള്ള രാത്രി ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="settings_reminder_subtitle">ഉറങ്ങുന്നതിന് മുമ്പ് ശാന്തമായ അറിയിപ്പ്</string>
+    <string name="settings_reminder_time_label">സമയം</string>
+    <string name="settings_change_time">സമയം മാറ്റുക</string>
+    <string name="settings_reminder_permission_needed">ഓർമ്മപ്പെടുത്തലിന് നോട്ടിഫിക്കേഷൻ അനുമതി ആവശ്യമാണ്.</string>
+    <string name="action_cancel">റദ്ദാക്കുക</string>
+    <string name="action_ok">ശരി</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_reminder_name">രാത്രി ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="notification_channel_reminder_desc">രാത്രി കഥകൾക്കും പ്രാർത്ഥനകൾക്കുമുള്ള ദിവസേനയുള്ള ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="notification_reminder_title">QuietLamp സമയം</string>
+    <string name="notification_reminder_body">ഇന്നത്തെ രാത്രി കഥയും പ്രാർത്ഥനയും കേൾക്കാൻ അല്പസമയം ചെലവഴിക്കൂ.</string>
+</resources>

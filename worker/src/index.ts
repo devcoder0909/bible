@@ -87,6 +87,27 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
 
     const supportedLangs = parseSupportedLangs(env.SUPPORTED_LANGS);
 
+    if (url.pathname === "/") {
+      const payload = {
+        service: "QuietLamp Audio API",
+        status: "ok",
+        storage: env.AUDIO_BUCKET ? "r2" : "assets",
+        supportedLangs: Array.from(supportedLangs),
+        endpoints: {
+          health: "/health",
+          episodes: "/v1/episodes?lang=ta",
+          audio: "/v1/audio/{lang}/{file}",
+        },
+      };
+      return Response.json(payload, {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
     if (url.pathname === "/health") {
       return Response.json(
         {

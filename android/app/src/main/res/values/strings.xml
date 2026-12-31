@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuietLamp</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_back">Back</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_replay_10">Rewind 10 seconds</string>
+    <string name="cd_forward_10">Forward 10 seconds</string>
+
+    <!-- First Launch Language Screen -->
+    <string name="language_select_title">Choose Your Language</string>
+    <string name="language_select_subtitle">Bedtime stories and prayers for peaceful sleep</string>
+    <string name="language_select_hint">You can change this anytime in Settings.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">Tonight\'s Rest</string>
+    <string name="home_subtitle">Choose a mood to listen</string>
+    <string name="mood_all">All</string>
+    <string name="mood_cant_sleep">Can\'t sleep</string>
+    <string name="mood_worry">Worry</string>
+    <string name="mood_exams">Exams</string>
+    <string name="mood_family">Family</string>
+
+    <string name="state_loading">Loading peaceful stories…</string>
+    <string name="state_empty_title">No episodes yet</string>
+    <string name="state_empty_subtitle">Try another mood or refresh when online.</string>
+    <string name="state_error_title">Could not load episodes</string>
+    <string name="state_error_network">Check your connection and try again.</string>
+    <string name="action_retry">Retry</string>
+    <string name="offline_cached_banner">Showing saved list (offline mode)</string>
+    <string name="badge_offline_ready">Offline ready</string>
+    <string name="duration_min_sec">%1$d min %2$d sec</string>
+    <string name="duration_sec_only">%1$d sec</string>
+    <string name="mini_player_playing">Playing now</string>
+    <string name="mini_player_paused">Paused</string>
+
+    <!-- Player Screen -->
+    <string name="player_title">Now Playing</string>
+    <string name="sleep_timer_heading">Sleep Timer</string>
+    <string name="sleep_timer_off">Off</string>
+    <string name="sleep_timer_minutes">%1$d min</string>
+    <string name="sleep_timer_remaining">Pausing in %1$s</string>
+    <string name="sleep_timer_finished">Sleep timer ended</string>
+    <string name="download_action">Download for offline</string>
+    <string name="downloading_progress">Downloading %1$d%%</string>
+    <string name="downloaded_ready">Saved offline</string>
+    <string name="download_failed">Download failed. Tap to retry.</string>
+    <string name="delete_download">Remove download</string>
+    <string name="source_offline_label">Playing from device</string>
+    <string name="source_stream_label">Streaming</string>
+    <string name="player_error_load">Could not play audio. Check connection or download for offline use.</string>
+    <string name="episode_not_found">Episode unavailable</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_section">Language</string>
+    <string name="settings_current_language">Current language</string>
+    <string name="settings_choose_language">Choose language</string>
+    <string name="settings_reminder_section">Bedtime Reminder</string>
+    <string name="settings_reminder_toggle">Daily bedtime reminder</string>
+    <string name="settings_reminder_subtitle">Gentle daily notification before sleep</string>
+    <string name="settings_reminder_time_label">Reminder time</string>
+    <string name="settings_change_time">Change time</string>
+    <string name="settings_reminder_permission_needed">Notification permission is needed for daily reminders.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_reminder_name">Bedtime Reminders</string>
+    <string name="notification_channel_reminder_desc">Daily reminder for bedtime stories and prayers</string>
+    <string name="notification_reminder_title">Time for QuietLamp</string>
+    <string name="notification_reminder_body">Take a quiet moment with tonight\'s bedtime story and prayer.</string>
+</resources>

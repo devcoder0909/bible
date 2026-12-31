@@ -20,8 +20,8 @@ fun resolveBaseUrl(defaultUrl: String): String {
     return raw.trim().trimEnd('/').replace("\"", "\\\"")
 }
 
-val debugApiBaseUrl = resolveBaseUrl("http://10.0.2.2:8787")
-val releaseApiBaseUrl = resolveBaseUrl("https://quietlamp-api.example.workers.dev")
+val debugApiBaseUrl = resolveBaseUrl("https://bible.tushar-ikontel.workers.dev")
+val releaseApiBaseUrl = resolveBaseUrl("https://bible.tushar-ikontel.workers.dev")
 
 android {
     namespace = "com.example.quietlamp"
