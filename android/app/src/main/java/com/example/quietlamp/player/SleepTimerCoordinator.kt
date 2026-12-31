@@ -1,6 +1,7 @@
 package com.example.quietlamp.player
 
 import androidx.media3.common.Player
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,9 +20,11 @@ data class SleepTimerState(
     val isActive: Boolean get() = selectedMinutes != null && remainingSeconds > 0
 }
 
-class SleepTimerCoordinator {
+class SleepTimerCoordinator(
+    dispatcher: CoroutineDispatcher = Dispatchers.Main.immediate,
+) {
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private var timerJob: Job? = null
     private var attachedPlayer: Player? = null
 

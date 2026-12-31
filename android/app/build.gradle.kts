@@ -13,6 +13,13 @@ val localProps = Properties().apply {
     }
 }
 
+val keystoreProps = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) {
+        file.inputStream().use(::load)
+    }
+}
+
 fun resolveBaseUrl(defaultUrl: String): String {
     val raw = (project.findProperty("apiBaseUrl") as String?)
         ?: localProps.getProperty("api.base.url")
@@ -22,6 +29,13 @@ fun resolveBaseUrl(defaultUrl: String): String {
 
 val debugApiBaseUrl = resolveBaseUrl("https://bible.tushar-ikontel.workers.dev")
 val releaseApiBaseUrl = resolveBaseUrl("https://bible.tushar-ikontel.workers.dev")
+
+val isBuildingBundle = gradle.startParameter.taskNames.any {
+    it.contains("bundle", ignoreCase = true)
+}
+val isBuildingReleaseApk = !isBuildingBundle && gradle.startParameter.taskNames.any {
+    it.contains("release", ignoreCase = true)
+}
 
 android {
     namespace = "com.example.quietlamp"
@@ -37,6 +51,33 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Keep only supported app locales inside the APK; append new codes here when adding values-<lang>.
+    androidResources {
+        localeFilters += listOf("en", "ta", "ml")
+    }
+
+    signingConfigs {
+        val storePath = keystoreProps.getProperty("storeFile")?.trim()
+        if (!storePath.isNullOrEmpty()) {
+            create("release") {
+                storeFile = rootProject.file(storePath)
+                storePassword = keystoreProps.getProperty("storePassword", "")
+                keyAlias = keystoreProps.getProperty("keyAlias", "")
+                keyPassword = keystoreProps.getProperty("keyPassword", "")
+            }
+        }
+    }
+
+    // Produce compact per-ABI APKs for release APK builds; App Bundles (.aab) handle ABI splits on Play Store.
+    splits {
+        abi {
+            isEnable = isBuildingReleaseApk
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = true
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -46,6 +87,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

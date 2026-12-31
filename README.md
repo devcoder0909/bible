@@ -90,8 +90,33 @@ Bedtime Bible stories and prayers audio app in **Tamil (`ta`)** and **Malayalam 
 
 ## Delivery Steps
 
-1. **Project structure** (current step)
-2. **Worker** (`wrangler.jsonc`, TypeScript Worker + R2 Range streaming, sample JSON, upload commands)
-3. **App** (Android Compose UI, Media3 service, DataStore, WorkManager, Tamil/Malayalam strings)
-4. **Testing** (Worker runtime tests + Android unit & instrumented tests)
-5. **Release** (R8 / resource shrinking / ABI splits / Worker production deploy)
+1. **Project structure** (`worker/` + `android/` Gradle Kotlin DSL setup)
+2. **Worker** (`wrangler.jsonc`, TypeScript Worker using zero-card Workers Static Assets + HTTP Range streaming, sample JSON & placeholder WAVs)
+3. **App** (Android Compose UI, Media3 `ExoPlayer` + `MediaSessionService`, DataStore, WorkManager, Tamil & Malayalam `strings.xml`)
+4. **Testing** (Worker Vitest tests + Android JVM unit tests + Compose/Storage instrumented tests)
+5. **Release** (R8 shrinking, resource shrinking, per-ABI release APKs / AAB bundle, gitignored `keystore.properties` signing, Compose `@Preview`s)
+
+## Build & Release Commands
+
+### Worker (`worker/`)
+```powershell
+Set-Location worker
+npm run cf-typegen
+npm run typecheck
+npm test
+npx wrangler versions upload   # Cloudflare preview URL
+npx wrangler deploy            # Production deploy
+```
+
+### Android (`android/`)
+```powershell
+Set-Location android
+# Debug APK (universal ABI)
+.\gradlew.bat :app:assembleDebug
+# Unit tests
+.\gradlew.bat :app:testDebugUnitTest
+# Release APKs (arm64-v8a / armeabi-v7a splits + R8 + shrinkResources)
+.\gradlew.bat :app:assembleRelease
+# Play Store App Bundle (.aab)
+.\gradlew.bat :app:bundleRelease
+```

@@ -52,7 +52,6 @@ import com.example.quietlamp.data.model.Mood
 import com.example.quietlamp.player.PlaybackSnapshot
 import com.example.quietlamp.ui.theme.formatEpisodeDuration
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
@@ -62,6 +61,28 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val playback by viewModel.playbackSnapshot.collectAsStateWithLifecycle()
 
+    HomeContent(
+        uiState = uiState,
+        playback = playback,
+        onSelectMood = viewModel::selectMood,
+        onRefresh = viewModel::refresh,
+        onOpenEpisode = onOpenEpisode,
+        onOpenSettings = onOpenSettings,
+        onToggleMiniPlayerPlayPause = viewModel::toggleMiniPlayerPlayPause,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun HomeContent(
+    uiState: HomeUiState,
+    playback: PlaybackSnapshot,
+    onSelectMood: (Mood?) -> Unit,
+    onRefresh: () -> Unit,
+    onOpenEpisode: (String) -> Unit,
+    onOpenSettings: () -> Unit,
+    onToggleMiniPlayerPlayPause: () -> Unit,
+) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -85,7 +106,7 @@ fun HomeScreen(
                 },
                 actions = {
                     IconButton(
-                        onClick = viewModel::refresh,
+                        onClick = onRefresh,
                         modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
                     ) {
                         Icon(
@@ -111,7 +132,7 @@ fun HomeScreen(
                 MiniPlayerBar(
                     playback = playback,
                     onOpenPlayer = { onOpenEpisode(activeEpisodeId) },
-                    onTogglePlayPause = viewModel::toggleMiniPlayerPlayPause,
+                    onTogglePlayPause = onToggleMiniPlayerPlayPause,
                 )
             }
         },
@@ -130,7 +151,7 @@ fun HomeScreen(
 
             MoodFilterRow(
                 selectedMood = uiState.selectedMood,
-                onSelectMood = viewModel::selectMood,
+                onSelectMood = onSelectMood,
             )
 
             if (uiState.isShowingCachedOffline) {
@@ -154,7 +175,7 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),
                         )
-                        TextButton(onClick = viewModel::refresh) {
+                        TextButton(onClick = onRefresh) {
                             Text(text = stringResource(R.string.action_retry))
                         }
                     }
@@ -192,7 +213,7 @@ fun HomeScreen(
                         )
                         Spacer(modifier = Modifier.height(20.dp))
                         Button(
-                            onClick = viewModel::refresh,
+                            onClick = onRefresh,
                             modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                         ) {
                             Text(text = stringResource(R.string.action_retry))
@@ -217,7 +238,7 @@ fun HomeScreen(
                         )
                         Spacer(modifier = Modifier.height(20.dp))
                         Button(
-                            onClick = viewModel::refresh,
+                            onClick = onRefresh,
                             modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                         ) {
                             Text(text = stringResource(R.string.action_retry))

@@ -55,13 +55,39 @@ import com.example.quietlamp.ui.theme.formatClockMillis
 import com.example.quietlamp.ui.theme.formatCountdownSeconds
 import com.example.quietlamp.worker.DownloadStatus
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlayerScreen(
     viewModel: PlayerViewModel,
     onBack: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    PlayerContent(
+        uiState = uiState,
+        onBack = onBack,
+        onSeekTo = viewModel::seekTo,
+        onSeekBy = viewModel::seekBy,
+        onTogglePlayPause = viewModel::togglePlayPause,
+        onRetryPlayback = viewModel::retryPlayback,
+        onSelectSleepMinutes = viewModel::setSleepTimerMinutes,
+        onDownload = viewModel::downloadEpisode,
+        onRemoveOrCancelDownload = viewModel::cancelOrRemoveDownload,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PlayerContent(
+    uiState: PlayerUiState,
+    onBack: () -> Unit,
+    onSeekTo: (Long) -> Unit,
+    onSeekBy: (Long) -> Unit,
+    onTogglePlayPause: () -> Unit,
+    onRetryPlayback: () -> Unit,
+    onSelectSleepMinutes: (Int?) -> Unit,
+    onDownload: () -> Unit,
+    onRemoveOrCancelDownload: () -> Unit,
+) {
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -199,7 +225,7 @@ fun PlayerScreen(
                         onValueChange = { dragPositionMs = it },
                         onValueChangeFinished = {
                             dragPositionMs?.let { target ->
-                                viewModel.seekTo(target.toLong())
+                                onSeekTo(target.toLong())
                             }
                             dragPositionMs = null
                         },
@@ -230,7 +256,7 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.spacedBy(24.dp),
                     ) {
                         IconButton(
-                            onClick = { viewModel.seekBy(-10_000L) },
+                            onClick = { onSeekBy(-10_000L) },
                             modifier = Modifier.size(56.dp),
                         ) {
                             Icon(
@@ -243,7 +269,7 @@ fun PlayerScreen(
 
                         val isPlaying = isCurrentEpisode && uiState.playback.isPlaying
                         FilledIconButton(
-                            onClick = viewModel::togglePlayPause,
+                            onClick = onTogglePlayPause,
                             modifier = Modifier.size(76.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
@@ -270,7 +296,7 @@ fun PlayerScreen(
                         }
 
                         IconButton(
-                            onClick = { viewModel.seekBy(10_000L) },
+                            onClick = { onSeekBy(10_000L) },
                             modifier = Modifier.size(56.dp),
                         ) {
                             Icon(
@@ -302,7 +328,7 @@ fun PlayerScreen(
                                     textAlign = TextAlign.Center,
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
-                                TextButton(onClick = viewModel::retryPlayback) {
+                                TextButton(onClick = onRetryPlayback) {
                                     Text(text = stringResource(R.string.action_retry))
                                 }
                             }
@@ -315,7 +341,7 @@ fun PlayerScreen(
                         selectedMinutes = uiState.sleepTimer.selectedMinutes,
                         remainingSeconds = uiState.sleepTimer.remainingSeconds,
                         justFinished = uiState.sleepTimer.justFinished,
-                        onSelectMinutes = viewModel::setSleepTimerMinutes,
+                        onSelectMinutes = onSelectSleepMinutes,
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -323,8 +349,8 @@ fun PlayerScreen(
                     DownloadCard(
                         downloadStatus = uiState.downloadState.status,
                         progressPercent = uiState.downloadState.progressPercent,
-                        onDownload = viewModel::downloadEpisode,
-                        onRemoveOrCancel = viewModel::cancelOrRemoveDownload,
+                        onDownload = onDownload,
+                        onRemoveOrCancel = onRemoveOrCancelDownload,
                     )
                 }
             }

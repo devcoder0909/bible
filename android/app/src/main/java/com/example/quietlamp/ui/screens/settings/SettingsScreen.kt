@@ -51,10 +51,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.quietlamp.R
+import com.example.quietlamp.data.local.AppSettings
+import com.example.quietlamp.data.model.LanguageOption
 import com.example.quietlamp.notification.ReminderNotifier
 import com.example.quietlamp.ui.theme.formatReminderTime
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
@@ -62,7 +63,6 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    var showTimePicker by remember { mutableStateOf(false) }
     var permissionMissingWarning by remember { mutableStateOf(false) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
@@ -76,6 +76,46 @@ fun SettingsScreen(
             viewModel.setReminderEnabled(false)
         }
     }
+
+    SettingsContent(
+        settings = settings,
+        languages = viewModel.languages,
+        currentLanguageLabel = viewModel.languageLabelFor(settings.selectedLang),
+        permissionMissingWarning = permissionMissingWarning,
+        onBack = onBack,
+        onChangeLanguage = viewModel::changeLanguage,
+        onToggleReminder = { enable ->
+            if (!enable) {
+                permissionMissingWarning = false
+                viewModel.setReminderEnabled(false)
+            } else if (
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                !ReminderNotifier.canPostNotifications(context)
+            ) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                permissionMissingWarning = false
+                viewModel.setReminderEnabled(true)
+            }
+        },
+        onSetReminderTime = viewModel::setReminderTime,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun SettingsContent(
+    settings: AppSettings,
+    languages: List<LanguageOption>,
+    currentLanguageLabel: String,
+    permissionMissingWarning: Boolean,
+    onBack: () -> Unit,
+    onChangeLanguage: (String) -> Unit,
+    onToggleReminder: (Boolean) -> Unit,
+    onSetReminderTime: (Int, Int) -> Unit,
+) {
+    val context = LocalContext.current
+    var showTimePicker by remember { mutableStateOf(false) }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -136,15 +176,13 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${stringResource(R.string.settings_current_language)}: ${
-                            viewModel.languageLabelFor(settings.selectedLang)
-                        }",
+                        text = "${stringResource(R.string.settings_current_language)}: $currentLanguageLabel",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    viewModel.languages.forEachIndexed { index, option ->
+                    languages.forEachIndexed { index, option ->
                         if (index > 0) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                         }
@@ -153,13 +191,13 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .defaultMinSize(minHeight = 56.dp)
-                                .clickable { viewModel.changeLanguage(option.code) }
+                                .clickable { onChangeLanguage(option.code) }
                                 .padding(vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(
                                 selected = isSelected,
-                                onClick = { viewModel.changeLanguage(option.code) },
+                                onClick = { onChangeLanguage(option.code) },
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
@@ -217,22 +255,7 @@ fun SettingsScreen(
                         }
                         Switch(
                             checked = settings.reminderEnabled,
-                            onCheckedChange = { enable ->
-                                if (!enable) {
-                                    permissionMissingWarning = false
-                                    viewModel.setReminderEnabled(false)
-                                } else if (
-                                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                                    !ReminderNotifier.canPostNotifications(context)
-                                ) {
-                                    notificationPermissionLauncher.launch(
-                                        Manifest.permission.POST_NOTIFICATIONS,
-                                    )
-                                } else {
-                                    permissionMissingWarning = false
-                                    viewModel.setReminderEnabled(true)
-                                }
-                            },
+                            onCheckedChange = onToggleReminder,
                         )
                     }
 
@@ -294,7 +317,7 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.setReminderTime(timePickerState.hour, timePickerState.minute)
+                        onSetReminderTime(timePickerState.hour, timePickerState.minute)
                         showTimePicker = false
                     },
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
