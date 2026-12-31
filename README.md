@@ -98,6 +98,19 @@ Bedtime Bible stories and prayers audio app in **Tamil (`ta`)** and **Malayalam 
 
 ## Build & Release Commands
 
+### Expo App (`mobile/` — No Android Studio Required)
+```powershell
+Set-Location mobile
+npm run typecheck
+npm test
+npm start                      # Scan QR code in Expo Go on your phone
+npx expo export --platform android
+
+# Cloud APK build via Expo EAS (no Android Studio / local SDK needed):
+npx eas-cli login
+npx eas-cli build -p android --profile preview
+```
+
 ### Worker (`worker/`)
 ```powershell
 Set-Location worker

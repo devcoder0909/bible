@@ -30,6 +30,15 @@ android/.kotlin/
 .env.*
 !.env.example
 
+# Expo / React Native
+mobile/node_modules/
+mobile/.expo/
+mobile/.test-dist/
+mobile/dist/
+mobile/web-build/
+mobile/android/
+mobile/ios/
+
 # OS / Editor
 .DS_Store
 Thumbs.db
